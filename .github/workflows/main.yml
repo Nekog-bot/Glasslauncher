@@ -8,7 +8,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q "GlassLauncher (1).zip"
+      - name: Descomprimir el zip más reciente
+        run: |
+          ZIP="$(ls *.zip | LC_ALL=C sort | tail -n 1)"
+          echo "Usando: $ZIP"
+          unzip -qo "$ZIP"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
